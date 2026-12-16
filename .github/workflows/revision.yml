@@ -1,0 +1,27 @@
+# Revisa cada cambio antes de que llegue a stg o main.
+name: Revisión
+on:
+  push:
+    branches: [stg, main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm test
+      - run: npm run test:rules
+      - run: npm run build
+      - run: npm run test:e2e

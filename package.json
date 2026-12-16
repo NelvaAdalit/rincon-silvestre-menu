@@ -1,14 +1,31 @@
 {
   "name": "rincon-silvestre-menu",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "vite",
+    "demo": "vite --mode demo",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run pruebas/unitarias",
+    "test:e2e": "playwright test --config pruebas/e2e/playwright.config.js",
+    "test:rules": "npx --yes firebase-tools@15 emulators:exec --only firestore --project demo-rincon \"vitest run pruebas/reglas\""
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource/shrikhand": "^5.3.1",
+    "firebase": "^13.5.1",
+    "jspdf": "^4.2.1",
+    "lucide": "^1.93.0"
   },
   "devDependencies": {
-    "vite": "^5.4.11"
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@playwright/test": "^1.66.0",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   }
 }

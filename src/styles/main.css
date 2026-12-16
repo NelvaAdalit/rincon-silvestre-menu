@@ -1,23 +1,23 @@
-/* Rincón Silvestre. Identidad: los colores y la trama del aguayo sobre vino tinto.
+/* Rincón Silvestre. Identidad: negro, naranja brasa y dorado del logo, con una franja tejida.
    Para cambiar el aspecto de toda la app, empieza por estas variables. */
 
 :root {
-  --color-bg: #2b0a12;           /* vino tinto */
-  --color-surface: #3c111c;
-  --color-surface-card: #521a28;
-  --color-primary: #ff6a98;      /* rosa aguayo: detalles y bordes */
-  --color-primary-fill: #ffc23d; /* amarillo: lo que se toca */
-  --color-primary-hover: #ffd470;
-  --color-on-primary: #2b0a12;   /* texto sobre amarillo */
-  --color-accent: #ffc23d;
-  --color-text: #fff0d9;         /* hueso */
-  --color-text-muted: #d9b3ac;
+  --color-bg: #0d0d0d;           /* negro carbón */
+  --color-surface: #181614;
+  --color-surface-card: #26211d;
+  --color-primary: #ff5722;      /* naranja brasa: detalles y bordes */
+  --color-primary-fill: #d13f0f; /* naranja de botones: el texto blanco se lee bien */
+  --color-primary-hover: #b8360b;
+  --color-on-primary: #ffffff;
+  --color-accent: #ffb74d;       /* dorado del logo */
+  --color-text: #f5f5f5;
+  --color-text-muted: #ada59d;
   --font-family-title: 'Shrikhand', serif;          /* letrero pintado: solo títulos */
   --font-family-body: 'Hanken Grotesk Variable', sans-serif;
   --radius-sm: 6px;
   --radius-md: 14px;
   --transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
-  --border: 1px solid rgba(255, 240, 217, 0.14);
+  --border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 * {
@@ -47,7 +47,7 @@ body {
 .restaurant-header {
   text-align: center;
   padding: 28px 20px 58px;
-  background: url('/aguayo.svg') repeat-x center bottom / auto 40px;
+  background: url('/franja.svg') repeat-x center bottom / auto 40px;
 }
 
 .restaurant-logo-img {
@@ -160,7 +160,7 @@ body {
   align-items: center;
   gap: 18px;
   padding: 18px 0;
-  border-bottom: 2px dashed rgba(255, 106, 152, 0.35); /* puntada */
+  border-bottom: 2px dashed rgba(255, 87, 34, 0.35); /* puntada */
 }
 
 .menu-card:last-child { border-bottom: none; }
@@ -323,7 +323,7 @@ body {
 }
 
 .btn-outline:hover {
-  background: rgba(255, 106, 152, 0.14);
+  background: rgba(255, 87, 34, 0.14);
 }
 
 /* --- Modal Styles --- */
@@ -333,7 +333,7 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(20, 3, 8, 0.88);
+  background: rgba(0, 0, 0, 0.88);
   z-index: 2000;
   display: flex;
   align-items: center;
@@ -738,11 +738,11 @@ a.btn { text-decoration: none; }
   padding: 24px;
   color: var(--color-text);
   background: var(--color-surface);
-  border: 1px solid rgba(255, 240, 217, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: var(--radius-md);
 }
 
-.dialog::backdrop { background: rgba(20, 3, 8, 0.85); }
+.dialog::backdrop { background: rgba(0, 0, 0, 0.85); }
 
 .dialog h3, .admin .dialog h3 {
   font-weight: 400;

@@ -3,7 +3,7 @@
 body.admin {
   padding-bottom: 40px;
   padding-top: 24px;
-  background: var(--color-bg) url('/aguayo.svg') repeat-x top / auto 24px border-box;
+  background: var(--color-bg) url('/franja.svg') repeat-x top / auto 24px border-box;
 }
 
 .admin h2 { font-family: var(--font-family-title); font-weight: 400; font-size: 1.7rem; color: var(--color-primary); margin: 24px 0 8px; }
@@ -23,7 +23,7 @@ body.admin {
 .panel-header h1 { font-family: var(--font-family-title); font-weight: 400; font-size: 1.2rem; margin-right: auto; }
 .panel-header .muted { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .panel-tabs { display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; }
-.count { background: #fff; color: #2b0a12; border-radius: 10px; padding: 1px 7px; font-size: 0.8rem; margin-left: 4px; }
+.count { background: #fff; color: #b3300c; border-radius: 10px; padding: 1px 7px; font-size: 0.8rem; margin-left: 4px; }
 
 .rows { display: flex; flex-direction: column; gap: 8px; }
 .row, .card, .order-card, .tile {
@@ -75,7 +75,7 @@ body.admin {
 .bar-row:hover .bar { background: var(--color-accent); }
 .bar-value { text-align: right; color: var(--color-text-muted); }
 
-.columns { display: flex; align-items: flex-end; gap: 4px; height: 150px; border-bottom: 1px solid rgba(255, 240, 217, 0.3); }
+.columns { display: flex; align-items: flex-end; gap: 4px; height: 150px; border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
 .columns.dense { gap: 1px; }
 .column { flex: 1; min-width: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; background: none; border: none; cursor: pointer; }
 .column-fill { width: 100%; max-width: 32px; background: var(--color-primary); border-radius: 4px 4px 0 0; }

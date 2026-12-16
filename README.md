@@ -5,7 +5,7 @@ Menú digital con pedidos y reservas por WhatsApp, y un panel para el personal.
 - **Menú** (`/`): el cliente elige platos, ve qué está agotado y envía su pedido.
 - **Panel** (`/admin`): el cajero aprueba pedidos y registra ventas. El admin también maneja stock, precios y el dashboard.
 
-Tecnología: JavaScript con Vite, Cloudflare (hosting) y Firebase (login y base de datos).
+Tecnología: JavaScript con Vite, Vercel (hosting) y Firebase (login y base de datos).
 
 ## Probar en tu computadora
 
@@ -56,13 +56,12 @@ Para quitarle el acceso a alguien, borra su documento en `staff`: pierde el perm
 | Rama | Para qué | Dónde se ve | Firebase |
 |---|---|---|---|
 | `main` | La versión oficial | Tu dominio | `rincon-prod` |
-| `stg` | Probar antes de publicar | Vista previa de Cloudflare | `rincon-stg` |
+| `stg` | Probar antes de publicar | Vista previa de Vercel | `rincon-stg` |
 | `feature/...` | Un cambio en desarrollo | Tu computadora | `rincon-stg` |
 
-En Cloudflare, en la configuración del proyecto:
+Vercel ya está conectado al repositorio: cada rama que subes genera su vista previa, y `main` es la versión oficial. El build y las cabeceras de seguridad están en `vercel.json`.
 
-- Comando de build: `npm run build`. Carpeta de salida: `dist`. Rama de producción: `main`.
-- Carga las 4 variables de `.env.example` dos veces: en **Producción** con los datos de `rincon-prod` y en **Vista previa** con los de `rincon-stg`.
+En Vercel, en *Settings > Environment Variables*, carga las 4 variables de `.env.example` dos veces: en **Production** con los datos de `rincon-prod` y en **Preview** con los de `rincon-stg`. Después vuelve a desplegar para que se apliquen.
 
 Para hacer un cambio:
 
@@ -77,7 +76,7 @@ git push -u origin feature/mi-cambio
 2. Míralo en la vista previa de `stg`.
 3. Si todo está bien, abre otro Pull Request de `stg` a `main`. Eso publica.
 
-Si algo sale mal, en Cloudflare entra a *Deployments* y vuelve a la versión anterior. Si cambiaste `firestore.rules`, publícalas también en cada proyecto.
+Si algo sale mal, en Vercel entra a *Deployments* y vuelve a la versión anterior (*Instant Rollback*). Si cambiaste `firestore.rules`, publícalas también en cada proyecto.
 
 Conviene proteger `main` en GitHub (*Settings > Branches*) para que solo acepte Pull Requests con las pruebas en verde.
 
@@ -98,13 +97,13 @@ pruebas/      Todo lo que es prueba vive aquí y nunca llega a producción
   e2e/        Navegador real (Playwright)    npm run test:e2e     (necesita Chrome)
   demo/       Base de datos de mentira
 firestore.rules   Quién puede hacer qué. Es la seguridad de verdad
-public/_headers   Cabeceras de seguridad de Cloudflare
+vercel.json       Build y cabeceras de seguridad
 ```
 
 **Para agregar algo:** la regla va en `domain/` con su prueba, la lectura o escritura en `data/`, la pantalla en `pages/`, y el permiso en `firestore.rules`. Una pestaña nueva del panel es un archivo en `pages/admin/` con una función `render`, más su línea en `VIEWS` (`admin/index.js`) y su botón en `admin.html`.
 
-**¿Por qué no microservicios?** Son varios servidores que hay que publicar, vigilar y pagar por separado. Sirven cuando hay varios equipos. Aquí los módulos ya están separados, y Cloudflare y Firebase crecen solos. Si un día hace falta un servidor (por ejemplo, para cobros automáticos), se agrega esa única pieza.
+**¿Por qué no microservicios?** Son varios servidores que hay que publicar, vigilar y pagar por separado. Sirven cuando hay varios equipos. Aquí los módulos ya están separados, y Vercel y Firebase crecen solos. Si un día hace falta un servidor (por ejemplo, para cobros automáticos), se agrega esa única pieza.
 
-**Fotos:** se aceptan de Cloudinary, Unsplash o `public/`. Para otro sitio, agrégalo en `public/_headers` **y** en `firestore.rules`.
+**Fotos:** se aceptan de Cloudinary, Unsplash o `public/`. Para otro sitio, agrégalo en `vercel.json` **y** en `firestore.rules`.
 
 Ver también [docs/SEGURIDAD.md](docs/SEGURIDAD.md).

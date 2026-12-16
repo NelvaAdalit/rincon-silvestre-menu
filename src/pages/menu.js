@@ -32,7 +32,7 @@ function stockBadge(product) {
 
 function productImage({ image, title }) {
   const img = h('img', {
-    class: 'menu-card-image', alt: title, loading: 'lazy', decoding: 'async', width: '90', height: '90',
+    class: 'menu-card-image', alt: title, loading: 'lazy', decoding: 'async', width: '300', height: '300',
     // Si la foto no llega, queda el logo en vez de un ícono roto.
     onerror: () => { if (!img.src.endsWith('/logo.webp')) img.src = '/logo.webp'; }
   });
@@ -269,7 +269,9 @@ function setupCheckout() {
   });
 }
 
-$('whatsapp-joinchat').href = whatsappUrl('Hola Rincón Silvestre, tengo una consulta...');
+for (const id of ['whatsapp-joinchat', 'whatsapp-header']) {
+  $(id).href = whatsappUrl('Hola Rincón Silvestre, tengo una consulta...');
+}
 $('btn-help').addEventListener('click', () => openGuide('cliente'));
 cart.subscribe(renderCart);
 renderIcons();

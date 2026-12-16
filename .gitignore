@@ -5,3 +5,9 @@ dist
 .env.local
 .env.*.local
 .vercel
+*.log
+.firebase
+.wrangler
+test-results
+playwright-report
+pruebas/e2e/resultados
